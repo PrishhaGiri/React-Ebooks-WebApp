@@ -1,11 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-
-import {
-  Search,
-  ArrowRight,
-  HandHeart,
-} from "lucide-react";
+import { Search, ArrowRight, HandHeart } from "lucide-react";
 
 import heroImage from "../assets/hero-books.webp";
 
@@ -27,17 +22,14 @@ function Hero() {
 
   return (
     <section className="overflow-hidden bg-white">
-
       <div className="page-container">
 
         {/* CENTERED HERO CONTAINER */}
 
         <div
           className="mx-auto grid max-w-[1100px]
-          grid-cols-1 items-center
-          gap-8 py-6
-          lg:grid-cols-2 lg:gap-8
-          lg:pt-5 lg:pb-5"
+          grid-cols-1 items-center gap-8 py-6
+          lg:grid-cols-2 lg:gap-8 lg:pt-5 lg:pb-5"
         >
 
           {/* LEFT SECTION */}
@@ -53,11 +45,9 @@ function Hero() {
               className="font-display text-[32px]
               font-bold italic leading-[1.12]
               tracking-tight text-heading
-              sm:text-[36px]
-              lg:text-[38px]
+              sm:text-[36px] lg:text-[38px]
               xl:text-[40px]"
             >
-
               <span className="block">
                 Read More.
               </span>
@@ -69,7 +59,6 @@ function Hero() {
               <span className="block text-primary">
                 Grow Beyond Limits.
               </span>
-
             </h1>
 
             {/* DESCRIPTION */}
@@ -91,14 +80,12 @@ function Hero() {
               role="search"
               onSubmit={handleSearch}
               className="mt-5 flex w-full
-              items-center gap-2
-              rounded-xl border border-gray-200
-              bg-white p-1 shadow-sm
-              focus-within:border-primary
+              items-center gap-2 rounded-xl
+              border border-gray-200 bg-white p-1
+              shadow-sm focus-within:border-primary
               focus-within:ring-2
               focus-within:ring-blue-100"
             >
-
               <Search
                 size={21}
                 strokeWidth={2}
@@ -131,7 +118,6 @@ function Hero() {
               >
                 Search
               </button>
-
             </form>
 
             {/* ACTION BUTTONS */}
@@ -152,10 +138,8 @@ function Hero() {
                 bg-primary px-6 py-3
                 text-sm font-semibold text-white
                 transition-all duration-200
-                hover:bg-primaryDark
-                hover:shadow-md"
+                hover:bg-primaryDark hover:shadow-md"
               >
-
                 Explore Books
 
                 <ArrowRight
@@ -163,10 +147,9 @@ function Hero() {
                   strokeWidth={2}
                   aria-hidden="true"
                 />
-
               </Link>
 
-              {/* FUNCTIONAL SPONSORED ACCESS */}
+              {/* SPONSORED ACCESS */}
 
               <Link
                 to="/sponsored-access"
@@ -174,23 +157,19 @@ function Hero() {
                 justify-center gap-2 rounded-xl
                 border border-gold bg-white
                 px-5 py-3 text-sm font-semibold
-                text-[#A16B0A]
-                transition-all duration-200
+                text-gold transition-all duration-200
                 hover:bg-amber-50"
               >
-
                 <HandHeart
-                  size={21}
+                  size={20}
                   strokeWidth={1.8}
                   aria-hidden="true"
                 />
 
                 Get Sponsored Access
-
               </Link>
 
             </div>
-
           </div>
 
           {/* RIGHT SECTION - HERO IMAGE */}
@@ -199,7 +178,6 @@ function Hero() {
             className="relative flex w-full
             items-center justify-center"
           >
-
             <img
               src={heroImage}
               alt="Vintage books beside pink peonies
@@ -210,13 +188,10 @@ function Hero() {
               className="hero-blend h-auto w-full
               max-w-[540px] object-contain"
             />
-
           </div>
 
         </div>
-
       </div>
-
     </section>
   );
 }
