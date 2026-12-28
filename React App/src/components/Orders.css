@@ -1,0 +1,37 @@
+/* The demo order history uses the existing account and commerce designs. */
+.kfa-order-history-heading { display:flex; justify-content:space-between; align-items:center; gap:10px; border-bottom:1px solid var(--kfa-c-line); padding:0 0 12px; font-size:13px; color:var(--kfa-c-muted); }
+.kfa-order-history-heading p { margin:0; }
+.kfa-order-history-list { display:flex; flex-direction:column; gap:15px; }
+.kfa-order-card { min-width:0; border:1px solid var(--kfa-c-line); border-radius:12px; background:#fff; overflow:hidden; box-shadow:0 3px 12px rgba(20,32,57,.035); }
+.kfa-order-card-header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:15px 18px; border-bottom:1px solid var(--kfa-c-line); background:#f8fafc; }
+.kfa-order-card-header time { font-size:12px; color:var(--kfa-c-muted); display:block; margin-bottom:4px; }
+.kfa-order-card-header h2 { font-size:15px; font-weight:650; margin:0; color:var(--kfa-c-ink); overflow-wrap:anywhere; }
+.kfa-order-status { display:inline-flex; align-items:center; gap:5px; padding:5px 8px; border-radius:5px; background:#eaf6ed; color:#246d43; font-size:11px; font-weight:650; }
+.kfa-order-items { list-style:none; margin:0; padding:0 18px; }
+.kfa-order-items li { display:flex; align-items:center; gap:10px; padding:13px 0; border-bottom:1px solid var(--kfa-c-line); }
+.kfa-order-items li:last-child { border-bottom:0; }
+.kfa-order-item-icon { width:35px; height:35px; display:grid; place-items:center; background:#edf3ff; color:var(--kfa-c-blue); border-radius:6px; flex-shrink:0; }
+.kfa-order-item-name { min-width:0; flex:1; }
+.kfa-order-item-name strong { display:block; font:700 16px/1.35 "Playfair Display",Georgia,serif; color:var(--kfa-c-ink); overflow-wrap:anywhere; }
+.kfa-order-item-name p { color:var(--kfa-c-muted); font-size:12px; margin:3px 0 0; line-height:1.4; overflow-wrap:anywhere; }
+.kfa-order-items li > span { white-space:nowrap; font-size:13px; font-weight:650; }
+.kfa-order-card-footer { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; border-top:1px solid var(--kfa-c-line); padding:14px 18px; }
+.kfa-order-totals { display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; font-size:12px; color:var(--kfa-c-muted); }
+.kfa-order-totals strong { display:block; margin-top:4px; font-size:14px; color:var(--kfa-c-ink); }
+.kfa-order-no-charge strong { color:#246d43; }
+.kfa-order-view-receipt { display:inline-flex; align-items:center; justify-content:center; gap:6px; border:1px solid #cbdaf8; color:var(--kfa-c-blue); padding:9px 12px; border-radius:7px; font-weight:650; font-size:13px; }
+.kfa-order-view-receipt:hover { background:#edf3ff; }
+.kfa-order-show-more { padding:10px; border:1px solid var(--kfa-c-line); color:var(--kfa-c-blue); background:white; border-radius:8px; font-weight:600!important; font-size:13px!important; align-self:center; }
+.kfa-order-receipt-link { display:flex; align-items:center; justify-content:center; gap:7px; margin-top:16px; font-size:13px; font-weight:650; color:var(--kfa-c-blue); }
+.kfa-order-receipt-link:hover { text-decoration:underline; }
+.kfa-order-storage-warning { margin-top:10px; color:#755720; font-size:12px; }
+@media(max-width:460px) {
+ .kfa-order-card-header,.kfa-order-card-footer { padding:12px; gap:10px; }
+ .kfa-order-items { padding:0 12px; }
+ .kfa-order-items li { gap:8px; }
+ .kfa-order-item-icon { width:29px; height:29px; }
+ .kfa-order-item-name strong { font-size:15px; }
+ .kfa-order-items li > span { font-size:12px; }
+ .kfa-order-view-receipt { width:100%; }
+ .kfa-order-card-header h2 { font-size:13px; }
+}

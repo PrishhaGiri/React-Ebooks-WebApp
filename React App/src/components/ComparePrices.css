@@ -1,0 +1,136 @@
+/* Only styles the comparison screen; inherits the existing commerce layout. */
+.kfa-compare-select-box {
+  max-width: 650px;
+  margin: 0 0 22px;
+}
+.kfa-compare-select-box label {
+  display: block; color: var(--kfa-c-ink); font-size: 13px;
+  font-weight: 650; margin-bottom: 8px;
+}
+.kfa-compare-select-wrap { position: relative; }
+.kfa-compare-select-wrap select {
+  width: 100%; min-width: 0; appearance: none;
+  min-height: 46px; padding: 10px 38px 10px 14px;
+  background: white; border: 1px solid var(--kfa-c-line);
+  border-radius: 8px; color: var(--kfa-c-ink);
+  font: 500 14px/1.5 Inter, system-ui, sans-serif;
+  cursor: pointer; text-overflow: ellipsis;
+}
+.kfa-compare-select-wrap select:focus-visible {
+  outline: 2px solid var(--kfa-c-blue); outline-offset: 3px;
+}
+.kfa-compare-select-wrap > svg {
+  position: absolute; top: 50%; right: 14px; transform: translateY(-50%);
+  pointer-events: none; color: var(--kfa-c-muted);
+}
+.kfa-compare-layout {
+  display: grid; grid-template-columns: minmax(260px, 1fr) minmax(0, 2fr);
+  align-items: start; gap: 20px;
+}
+.kfa-compare-book, .kfa-compare-table-card {
+  background: white; border: 1px solid var(--kfa-c-line);
+  border-radius: 12px; box-shadow: 0 3px 12px rgba(20,32,57,.035);
+}
+.kfa-compare-book { padding: 24px; text-align: center; }
+.kfa-compare-cover {
+  width: min(136px,100%); display: block; margin: 0 auto 18px;
+}
+.kfa-compare-cover > div { width: 100%; }
+.kfa-compare-cover > div > div {
+  padding: 8px; gap: 8px; overflow-wrap: anywhere;
+}
+.kfa-compare-cover > div > div > span { font-size: 12px; line-height: 1.2; }
+.kfa-compare-cover > div > div > span:last-child { font-size: 10px; }
+.kfa-compare-book h2 {
+  font: 700 23px/1.25 "Playfair Display", Georgia, serif;
+  margin: 0 0 6px; overflow-wrap: anywhere;
+}
+.kfa-compare-author { margin: 0 0 12px; font-size: 14px; color: var(--kfa-c-muted); }
+.kfa-compare-format {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 5px;
+  margin: 0; font-size: 12px; color: var(--kfa-c-muted);
+}
+.kfa-compare-price { font-size: 23px; font-weight: 700; margin: 16px 0; color: var(--kfa-c-ink); }
+.kfa-compare-details {
+  color: var(--kfa-c-blue); display: flex; justify-content: center; gap: 5px;
+  align-items: center; margin-top: 13px; font-size: 13px; font-weight: 600;
+}
+.kfa-compare-details:hover { text-decoration: underline; }
+.kfa-compare-table-card { padding: 22px; min-width: 0; }
+.kfa-compare-table-heading {
+  display: flex; gap: 8px; flex-wrap: wrap; justify-content: space-between;
+  align-items: center; margin-bottom: 18px;
+}
+.kfa-compare-table-heading h2 { font: 700 23px/1.3 "Playfair Display", Georgia, serif; margin: 0; }
+.kfa-compare-table-heading > span { color: var(--kfa-c-muted); font-size: 12px; }
+.kfa-compare-table { width: 100%; border-collapse: separate; border-spacing: 0; text-align: left; }
+.kfa-compare-table th, .kfa-compare-table td { padding: 17px 12px; border-bottom: 1px solid var(--kfa-c-line); }
+.kfa-compare-table thead th {
+  padding-top: 8px; padding-bottom: 10px; font-size: 12px;
+  color: var(--kfa-c-muted); font-weight: 600;
+}
+.kfa-compare-table thead th:last-child, .kfa-compare-table td { text-align: right; white-space: nowrap; }
+.kfa-compare-table tbody th { font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+.kfa-compare-table tbody td { font-size: 16px; font-weight: 650; }
+.kfa-compare-table .kfa-compare-own-row th, .kfa-compare-table .kfa-compare-own-row td {
+  background: #f2f6ff; color: var(--kfa-c-ink);
+}
+.kfa-compare-store-name { display: flex; align-items: center; gap: 8px; }
+.kfa-compare-store-name > svg { color: var(--kfa-c-gold); flex-shrink: 0; }
+.kfa-compare-best-label {
+  display: block; margin-top: 4px; font-size: 11px; font-weight: 650; color: #187348;
+}
+.kfa-compare-savings {
+  display: flex; align-items: center; gap: 10px; margin-top: 20px;
+  color: #246340; background: #f1f9f3; border: 1px solid #dcebe0;
+  border-radius: 8px; padding: 13px;
+}
+.kfa-compare-savings-icon {
+  background: #e0f2e5; border-radius: 50%; width: 34px; height: 34px;
+  flex-shrink: 0; display: grid; place-items: center;
+}
+.kfa-compare-savings strong { font-size: 14px; }
+.kfa-compare-savings p { margin: 3px 0 0; font-size: 12px; color: #476b54; line-height: 1.5; }
+.kfa-compare-savings .kfa-compare-savings-amount {
+  margin-left: auto; white-space: nowrap; font-size: 18px;
+}
+.kfa-compare-tax, .kfa-compare-neutral {
+  color: var(--kfa-c-muted); font-size: 12px; line-height: 1.6; margin: 13px 0 0;
+}
+.kfa-compare-no-data { padding: 35px 12px; color: var(--kfa-c-muted); text-align: center; font-size: 14px; }
+.kfa-compare-no-data svg { margin: 0 auto; color: var(--kfa-c-blue); }
+.kfa-compare-notice {
+  display: flex; align-items: flex-start; gap: 10px; margin-top: 20px;
+  background: #fffcf4; border: 1px solid #eadfc8; color: #755720;
+  padding: 14px 16px; border-radius: 8px; font-size: 13px;
+}
+.kfa-compare-notice > svg { flex-shrink: 0; color: var(--kfa-c-gold); margin-top: 2px; }
+.kfa-compare-notice strong { font-weight: 650; }
+.kfa-compare-notice p { margin: 4px 0 0; font-size: 12px; line-height: 1.6; }
+@media (max-width: 800px) {
+  .kfa-compare-layout { grid-template-columns: 1fr; gap: 15px; }
+  .kfa-compare-book { display: grid; grid-template-columns: 104px minmax(0,1fr); gap: 16px; text-align: left; align-items: start; padding: 18px; }
+  .kfa-compare-cover { width: 100%; margin: 0; }
+  .kfa-compare-format, .kfa-compare-details { justify-content: flex-start; }
+  .kfa-compare-book-content { min-width: 0; }
+  .kfa-compare-price { font-size: 20px; margin: 13px 0; }
+}
+@media(max-width: 460px) {
+  .kfa-compare-select-wrap select { font-size: 13px; }
+  .kfa-compare-book { grid-template-columns: 82px minmax(0,1fr); padding: 14px; gap: 12px; }
+  .kfa-compare-book h2 { font-size: 20px; }
+  .kfa-compare-author { margin-bottom: 8px; font-size: 12px; }
+  .kfa-compare-cover > div > div > span { display: none; }
+  .kfa-compare-cover > div > div > svg { flex-shrink: 0; }
+  .kfa-compare-table-card { padding: 15px; }
+  .kfa-compare-table-heading h2 { font-size: 20px; }
+  .kfa-compare-table th, .kfa-compare-table td { padding: 14px 8px; }
+  .kfa-compare-table thead th { font-size: 11px; }
+  .kfa-compare-table tbody th { font-size: 13px; }
+  .kfa-compare-table tbody td { font-size: 14px; }
+  .kfa-compare-store-name > svg { width: 17px; height: 17px; }
+  .kfa-compare-savings { align-items: flex-start; flex-wrap: wrap; }
+  .kfa-compare-savings-icon { display: none; }
+  .kfa-compare-savings > div { flex: 1; min-width: 0; }
+  .kfa-compare-savings .kfa-compare-savings-amount { font-size: 16px; }
+}

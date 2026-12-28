@@ -1,0 +1,180 @@
+.kfa-reader {
+  --reader-page: #f7f8fa;
+  --reader-paper: #ffffff;
+  --reader-ink: #152138;
+  --reader-prose: #2b3442;
+  --reader-muted: #626e80;
+  --reader-line: #e0e5ec;
+  --reader-blue: #245de7;
+  --reader-soft: #edf3ff;
+  --reader-gold: #b28b42;
+  --reader-highlight: #fff4cf;
+  min-height: 100vh;
+  background: var(--reader-page);
+  color: var(--reader-ink);
+  font-family: Inter, system-ui, sans-serif;
+  line-height: 1.5;
+}
+.kfa-reader--sepia {
+  --reader-page: #ede5d4; --reader-paper: #faf1df; --reader-ink: #493724;
+  --reader-prose: #4c3d2e; --reader-muted: #76634b; --reader-line: #dcd0b9;
+  --reader-blue: #85602d; --reader-soft: #e9ddc6; --reader-gold: #9b7235;
+  --reader-highlight: #f5dfa7;
+}
+.kfa-reader--dark {
+  --reader-page: #131a26; --reader-paper: #1b2433; --reader-ink: #eef2f8;
+  --reader-prose: #d5dfec; --reader-muted: #a8b7c9; --reader-line: #344155;
+  --reader-blue: #9dbbff; --reader-soft: #283b59; --reader-gold: #d8b76d;
+  --reader-highlight: #424732;
+  color-scheme: dark;
+}
+.kfa-reader *, .kfa-reader *::before, .kfa-reader *::after { box-sizing: border-box; }
+.kfa-reader button, .kfa-reader select { font: inherit; color: inherit; }
+.kfa-reader button { cursor: pointer; }
+.kfa-reader button:disabled { opacity: .43; cursor: not-allowed; }
+.kfa-reader button:focus-visible, .kfa-reader a:focus-visible, .kfa-reader select:focus-visible {
+  outline: 2px solid var(--reader-blue); outline-offset: 3px;
+}
+.kfa-reader a { color: var(--reader-blue); text-decoration: none; }
+.kfa-reader a:hover { text-decoration: underline; }
+.kfa-reader-header {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--reader-paper); border-bottom: 1px solid var(--reader-line);
+}
+.kfa-reader-header-inner {
+  max-width: 1160px; min-height: 70px; display: grid;
+  grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
+  margin: 0 auto; padding: 12px 24px;
+}
+.kfa-reader-back { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 650; justify-self: start; }
+.kfa-reader-brand { display: flex; align-items: center; gap: 9px; color: var(--reader-ink) !important; font: 700 23px/1.2 "Playfair Display", Georgia, serif; }
+.kfa-reader-brand svg { color: var(--reader-gold); flex-shrink: 0; }
+.kfa-reader-bookmark {
+  justify-self: end; display: flex; align-items: center; gap: 7px; background: transparent;
+  border: 1px solid var(--reader-line); border-radius: 8px; padding: 8px 12px; font-size: 13px !important; font-weight: 600 !important;
+}
+.kfa-reader-bookmark.is-marked { color: var(--reader-gold); border-color: var(--reader-gold); }
+.kfa-reader-layout {
+  display: grid; grid-template-columns: 245px minmax(0, 1fr); gap: 28px;
+  max-width: 1160px; margin: 0 auto; padding: 30px 24px 54px; align-items: start;
+}
+.kfa-reader-sidebar { position: sticky; top: 100px; max-height: calc(100vh - 120px); overflow-y: auto; padding: 20px 16px; background: var(--reader-paper); border: 1px solid var(--reader-line); border-radius: 13px; }
+.kfa-reader-eyebrow { color: var(--reader-muted); font-size: 11px; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; }
+.kfa-reader-sidebar-heading h2 { font: 700 21px/1.25 "Playfair Display", Georgia, serif; margin: 9px 0 5px; }
+.kfa-reader-sidebar-heading p { font-size: 13px; margin: 0; color: var(--reader-muted); }
+.kfa-reader-progress { margin: 20px 0; }
+.kfa-reader-progress > div { display: flex; justify-content: space-between; font-size: 12px; color: var(--reader-muted); margin-bottom: 7px; }
+.kfa-reader-progress strong { color: var(--reader-blue); }
+.kfa-reader-progress progress { accent-color: var(--reader-blue); width: 100%; height: 6px; border: 0; appearance: none; border-radius: 8px; overflow: hidden; background: var(--reader-line); display: block; }
+.kfa-reader-progress progress::-webkit-progress-bar { background: var(--reader-line); }
+.kfa-reader-progress progress::-webkit-progress-value { background: var(--reader-blue); }
+.kfa-reader-progress progress::-moz-progress-bar { background: var(--reader-blue); }
+.kfa-reader-chapters { border-top: 1px solid var(--reader-line); padding-top: 17px; }
+.kfa-reader-chapters h3 { margin: 0 0 10px; font-size: 14px; font-weight: 700; }
+.kfa-reader-chapters button {
+  display: flex; width: 100%; align-items: flex-start; gap: 9px; border: 0; background: transparent;
+  border-radius: 7px; padding: 9px 7px; margin-bottom: 2px; text-align: left; font-size: 12px; line-height: 1.5;
+}
+.kfa-reader-chapters button:hover, .kfa-reader-chapters button.is-active { background: var(--reader-soft); color: var(--reader-blue); }
+.kfa-reader-chapters button.is-active { font-weight: 650; }
+.kfa-reader-chapter-no { font-variant-numeric: tabular-nums; color: var(--reader-muted); min-width: 20px; }
+.kfa-reader-chapters button svg { margin-left: auto; margin-top: 2px; flex-shrink: 0; color: var(--reader-gold); }
+.kfa-reader-local-note { font-size: 11px; color: var(--reader-muted); line-height: 1.6; margin: 14px 0 0; border-top: 1px solid var(--reader-line); padding-top: 12px; }
+.kfa-reader-main { min-width: 0; }
+.kfa-reader-mobile-nav { display: none; }
+.kfa-reader-tools {
+  position: sticky; top: 82px; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  background: var(--reader-paper); border: 1px solid var(--reader-line);
+  border-radius: 12px; padding: 12px 15px; margin-bottom: 15px;
+}
+.kfa-reader-theme-options, .kfa-reader-font-options, .kfa-reader-audio { display: flex; gap: 5px; align-items: center; }
+.kfa-reader-tools button, .kfa-reader-tools select { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 34px; min-width: 34px; padding: 5px 8px; border: 1px solid var(--reader-line); border-radius: 7px; background: var(--reader-paper); font-size: 12px; font-weight: 600; }
+.kfa-reader-tools button:hover:not(:disabled) { border-color: var(--reader-blue); }
+.kfa-reader-theme-options button.is-selected { outline: 2px solid var(--reader-blue); outline-offset: 1px; }
+.kfa-reader-theme-options .kfa-reader-theme-light { background: #fff; color: #233149; }
+.kfa-reader-theme-options .kfa-reader-theme-sepia { background: #f3e5c8; color: #704c25; }
+.kfa-reader-theme-options .kfa-reader-theme-dark { background: #253249; color: #f4f6fb; }
+.kfa-reader-font-options span { min-width: 36px; font-size: 12px; text-align: center; color: var(--reader-muted); font-variant-numeric: tabular-nums; }
+.kfa-reader-audio-icon { color: var(--reader-blue); margin-right: 2px; }
+.kfa-reader-tools .kfa-reader-play { color: var(--reader-blue); background: var(--reader-soft); border-color: transparent; }
+.kfa-reader-status { margin: 8px 0 14px; color: var(--reader-muted); font-size: 13px; }
+.kfa-reader-article { border: 1px solid var(--reader-line); background: var(--reader-paper); border-radius: 13px; padding: 44px clamp(24px, 5vw, 70px) 26px; }
+.kfa-reader-article-heading { text-align: center; margin-bottom: 33px; }
+.kfa-reader-article-heading .kfa-reader-eyebrow { margin-bottom: 12px; }
+.kfa-reader-article-heading h1 { font: 700 clamp(29px, 3.2vw, 40px)/1.22 "Playfair Display", Georgia, serif; letter-spacing: -.025em; margin: 0; overflow-wrap: break-word; }
+.kfa-reader-heading-rule { display: block; width: 36px; height: 2px; background: var(--reader-gold); margin: 21px auto 0; }
+.kfa-reader-prose { font-family: Georgia, "Times New Roman", serif; color: var(--reader-prose); line-height: 1.85; max-width: 680px; margin: 0 auto; overflow-wrap: break-word; }
+.kfa-reader-prose p { margin: 0 0 1.16em; scroll-margin-top: 155px; border-radius: 4px; }
+.kfa-reader-prose p.is-speaking { background: var(--reader-highlight); outline: 5px solid var(--reader-highlight); }
+.kfa-reader-prose .kfa-reader-verse { white-space: pre-line; padding-left: 1em; font-style: italic; }
+.kfa-reader-chapter-controls { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid var(--reader-line); margin-top: 31px; padding-top: 23px; }
+.kfa-reader-chapter-controls button, .kfa-reader-chapter-controls a { display: inline-flex; align-items: center; gap: 5px; background: var(--reader-soft); color: var(--reader-blue); padding: 9px 12px; border: 1px solid transparent; border-radius: 8px; font-size: 12px; font-weight: 650; }
+.kfa-reader-chapter-controls span { font-size: 12px; color: var(--reader-muted); white-space: nowrap; }
+.kfa-reader-source { margin: 17px auto 0; color: var(--reader-muted); text-align: center; font-size: 11px; line-height: 1.65; max-width: 680px; }
+.kfa-reader-source p { margin: 4px 0; }
+.kfa-reader-unavailable { display: flex; min-height: 100vh; align-items: center; justify-content: center; flex-direction: column; gap: 18px; padding: 24px; text-align: center; }
+.kfa-reader-unavailable h1 { font: 700 28px/1.3 "Playfair Display", Georgia, serif; }
+@media (max-width: 850px) {
+  .kfa-reader-layout { display: block; max-width: 740px; padding: 20px 16px 32px; }
+  .kfa-reader-sidebar { display: none; }
+  .kfa-reader-mobile-nav { display: flex; flex-direction: column; gap: 6px; margin-bottom: 13px; }
+  .kfa-reader-mobile-nav label { font-size: 12px; font-weight: 650; color: var(--reader-muted); }
+  .kfa-reader-mobile-nav select { border: 1px solid var(--reader-line); border-radius: 8px; background: var(--reader-paper); width: 100%; min-width: 0; font-size: 14px; padding: 9px 12px; }
+  .kfa-reader-header-inner { padding: 10px 16px; min-height: 60px; }
+  .kfa-reader-tools { top: 68px; }
+  .kfa-reader-prose p { scroll-margin-top: 155px; }
+  .kfa-reader-article { padding: 32px clamp(20px, 5vw, 46px) 23px; }
+}
+@media (max-width: 480px) {
+  .kfa-reader-header-inner { grid-template-columns: auto minmax(0, 1fr) auto; gap: 9px; padding: 10px 12px; }
+  .kfa-reader-brand { font-size: 17px; justify-content: center; gap: 5px; white-space: nowrap; }
+  .kfa-reader-brand svg { width: 20px; height: 20px; }
+  .kfa-reader-back span, .kfa-reader-bookmark span { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+  .kfa-reader-back { padding: 8px 5px; }
+  .kfa-reader-bookmark { padding: 7px; }
+  .kfa-reader-layout { padding: 15px 11px 24px; }
+  .kfa-reader-tools { padding: 10px; gap: 12px; justify-content: space-between; }
+  .kfa-reader-audio { width:100%; justify-content: flex-end; padding-top: 9px; border-top: 1px solid var(--reader-line); }
+  .kfa-reader-audio .kfa-reader-play { margin-right:auto; }
+  .kfa-reader-prose p { scroll-margin-top: 210px; }
+  .kfa-reader-article-heading { margin-bottom: 25px; }
+  .kfa-reader-chapter-controls button, .kfa-reader-chapter-controls a { padding: 9px 6px; font-size: 11px; }
+}
+
+/* Source emphasis and endnotes in the shared text reader. */
+.kfa-reader-prose .kfa-reader-block-quote { margin-left: 1em; padding-left: .8em; border-left: 2px solid var(--reader-line); }
+.kfa-reader-prose .kfa-reader-block-note, .kfa-reader-prose .kfa-reader-block-table-row { font-size: .88em; }
+.kfa-reader-prose .kfa-reader-block-heading { font-weight: 700; }
+.kfa-reader-prose .kfa-reader-block-break { text-align: center; color: var(--reader-gold); }
+.kfa-reader-prose .kfa-reader-verse { white-space: pre-line; }
+.kfa-reader-note-link {
+  background: transparent; color: var(--reader-blue) !important; border: 0; padding: 0 2px;
+  font-size: .68em !important; vertical-align: super; text-decoration: underline;
+}
+.kfa-reader-note-return { display: inline-flex; align-items: center; gap: 7px; padding: 9px 13px; border: 1px solid var(--reader-line); border-radius: 7px; background: var(--reader-paper); color: var(--reader-blue) !important; margin: 0 0 12px; font-size: 13px !important; }
+.kfa-reader-chapter-controls > span { white-space: normal; text-align: center; }
+
+/* PDF mode: original textbook pages rendered locally with PDF.js. */
+.kfa-pdf-contents-page { min-width: 25px; color: var(--reader-muted); font-variant-numeric: tabular-nums; }
+.kfa-pdf-page-control { display: flex; align-items: center; gap: 6px; color: var(--reader-muted); font-size: 12px; }
+.kfa-pdf-page-control input { width: 59px; min-height: 34px; font: inherit; color: var(--reader-ink); border: 1px solid var(--reader-line); border-radius: 7px; background: var(--reader-paper); padding: 5px 7px; text-align: center; }
+.kfa-pdf-page-control input::-webkit-inner-spin-button { appearance: none; }
+.kfa-pdf-open { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 650; padding: 6px; }
+.kfa-pdf-viewer { background: #e8ecf0; border: 1px solid var(--reader-line); padding: 12px 0; border-radius: 12px; overflow-x: auto; min-height: 250px; }
+.kfa-pdf-page { width: max-content; min-width: 100%; padding: 0 12px; }
+.kfa-pdf-sheet { position: relative; margin: 0 auto; background: white; box-shadow: 0 2px 10px rgb(20 30 50 / 12%); }
+.kfa-pdf-sheet canvas { display: block; max-width: none; }
+.kfa-pdf-message { padding: 34px 16px; text-align: center; color: var(--reader-muted); font-size: 14px; }
+.kfa-pdf-bottom { padding: 12px 5px; margin-top: 6px; }
+.kfa-pdf-text-layer { position: absolute; inset: 0; overflow: clip; line-height: 1; text-align: initial; transform-origin: 0 0; text-size-adjust: none; --min-font-size: 1; --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size)); --min-font-size-inv: calc(1 / var(--min-font-size)); }
+.kfa-pdf-text-layer :is(span,br) { color: transparent; position: absolute; white-space: pre; cursor: text; transform-origin: 0 0; }
+.kfa-pdf-text-layer > :not(.markedContent), .kfa-pdf-text-layer .markedContent span:not(.markedContent) { --font-height: 0; font-size: calc(var(--text-scale-factor) * var(--font-height)); --scale-x: 1; --rotate: 0deg; transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv)); }
+.kfa-pdf-text-layer .markedContent { display: contents; }
+.kfa-pdf-text-layer ::selection { background: #8ab4f870; }
+@media (max-width: 480px) {
+  .kfa-pdf-tools { justify-content: space-between; gap: 8px; }
+  .kfa-pdf-page-control { width: 100%; justify-content: center; }
+  .kfa-pdf-viewer { padding: 8px 0; }
+  .kfa-pdf-bottom { gap: 5px; }
+}

@@ -1,0 +1,7 @@
+.kfa-order-sync,.kfa-checkout-error{font-size:.875rem;line-height:1.55;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;color:#475569;overflow-wrap:anywhere}
+.kfa-order-sync{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.kfa-order-sync button,.kfa-checkout-error a{color:#2563eb;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.kfa-checkout-error{background:#fff7f7;border-color:#fecaca;color:#991b1b;margin-top:12px}
+.kfa-order-sync[role=alert]{border-color:#fecaca;background:#fff7f7;color:#991b1b}
+.kfa-order-card-header>div{min-width:0;max-width:100%}
+.kfa-receipt-order-id{overflow-wrap:anywhere}

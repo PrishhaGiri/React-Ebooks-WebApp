@@ -1,0 +1,89 @@
+/* Profile and My Library — scoped to the existing commerce shell. */
+.kfa-account-layout { display:grid; grid-template-columns:250px minmax(0,1fr); gap:20px; align-items:start; }
+.kfa-account-sidebar,.kfa-account-panel,.kfa-library-card,.kfa-account-empty {
+  background:#fff; border:1px solid var(--kfa-c-line); border-radius:12px;
+  box-shadow:0 3px 12px rgba(20,32,57,.035);
+}
+.kfa-account-sidebar { padding:17px 13px; }
+.kfa-account-identity { display:flex; gap:12px; align-items:center; padding:4px 7px 18px; border-bottom:1px solid var(--kfa-c-line); }
+.kfa-account-avatar { width:45px; height:45px; background:#eef4ff; color:var(--kfa-c-blue); display:grid; place-items:center; border-radius:50%; flex-shrink:0; }
+.kfa-account-identity strong { display:block; font-size:15px; }
+.kfa-account-identity span:not(.kfa-account-status-dot) { display:flex; align-items:center; gap:5px; font-size:12px; color:var(--kfa-c-muted); margin-top:3px; }
+.kfa-account-status-dot { display:inline-block; width:7px; height:7px; background:#388653; border-radius:50%; }
+.kfa-account-nav { display:flex; flex-direction:column; gap:4px; padding-top:12px; }
+.kfa-account-nav a,.kfa-account-nav button { display:flex; align-items:center; gap:10px; color:var(--kfa-c-ink); font-size:14px; font-weight:550; background:transparent; border:0; padding:12px 10px; border-radius:7px; text-align:left; }
+.kfa-account-nav a:hover,.kfa-account-nav button:hover { background:#f5f7fb; }
+.kfa-account-nav .kfa-account-nav-active { background:#edf3ff; color:var(--kfa-c-blue-dark); font-weight:650; }
+.kfa-account-nav .kfa-account-logout { color:#a63d3d; margin-top:5px; }
+.kfa-account-content { display:flex; flex-direction:column; gap:20px; min-width:0; }
+.kfa-account-panel { padding:22px; }
+.kfa-account-panel-heading { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:17px; }
+.kfa-account-panel-heading h2 { font:700 23px/1.25 "Playfair Display",Georgia,serif; margin:0; }
+.kfa-account-section-heading { margin:2px 0 14px; }
+.kfa-account-link { display:inline-flex; align-items:center; gap:5px; color:var(--kfa-c-blue); font-size:13px; font-weight:650; white-space:nowrap; }
+.kfa-account-link:hover { text-decoration:underline; }
+.kfa-account-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.kfa-account-metric { min-width:0; display:flex; flex-direction:column; align-items:flex-start; background:#f7f9fd; border:1px solid #e8edf6; border-radius:9px; padding:17px 15px; gap:6px; }
+.kfa-account-metric svg { color:var(--kfa-c-gold); }
+.kfa-account-metric strong { font-size:25px; color:var(--kfa-c-ink); line-height:1.1; }
+.kfa-account-metric span { font-size:12px; color:var(--kfa-c-muted); }
+.kfa-account-device-note { color:var(--kfa-c-muted); font-size:12px; line-height:1.6; margin:0; }
+.kfa-library-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.kfa-library-card { min-width:0; display:flex; flex-direction:column; gap:15px; padding:15px; }
+.kfa-library-book-top { display:flex; align-items:flex-start; gap:12px; min-width:0; }
+.kfa-library-cover { width:76px; flex-shrink:0; display:block; align-self:flex-start; border-radius:5px; }
+.kfa-library-cover > div > div { padding:0; gap:0; }
+.kfa-library-cover > div > div > span { display:none; }
+.kfa-library-cover > div > div > svg { flex-shrink:0; }
+.kfa-library-info { min-width:0; flex:1; }
+.kfa-library-free { color:#197644; font-size:11px; font-weight:650; }
+.kfa-library-info h3 { color:var(--kfa-c-ink); font:700 18px/1.3 "Playfair Display",Georgia,serif; margin:4px 0; overflow-wrap:anywhere; }
+.kfa-library-info h3 a:hover { color:var(--kfa-c-blue); }
+.kfa-library-info p { color:var(--kfa-c-muted); font-size:12px; margin:3px 0; overflow-wrap:anywhere; line-height:1.45; }
+.kfa-library-info .kfa-library-position { color:var(--kfa-c-ink); font-weight:550; margin-top:9px; }
+.kfa-library-bookmarks { display:flex; gap:4px; align-items:center; }
+.kfa-library-save { background:transparent; border:0; color:var(--kfa-c-muted); flex-shrink:0; padding:5px; border-radius:6px; margin:-3px -4px 0 0; }
+.kfa-library-save:hover { background:#f1f5f9; }
+.kfa-library-saved { color:var(--kfa-c-blue); }
+.kfa-library-progress { display:flex; flex-direction:column; gap:6px; margin-top:auto; }
+.kfa-library-progress > div { display:flex; align-items:center; gap:8px; justify-content:space-between; color:var(--kfa-c-muted); font-size:12px; }
+.kfa-library-progress strong { color:var(--kfa-c-blue); font-size:12px; }
+.kfa-library-progress progress { width:100%; height:6px; accent-color:var(--kfa-c-blue); border:0; border-radius:5px; overflow:hidden; background:#e5eaf1; }
+.kfa-library-progress progress::-webkit-progress-bar { background:#e5eaf1; border-radius:5px; }
+.kfa-library-progress progress::-webkit-progress-value { background:var(--kfa-c-blue); border-radius:5px; }
+.kfa-library-progress progress::-moz-progress-bar { background:var(--kfa-c-blue); border-radius:5px; }
+.kfa-library-card > .kfa-commerce-primary { margin-top:auto; }
+.kfa-library-filters { display:flex; flex-wrap:wrap; align-items:center; gap:6px; border-bottom:1px solid var(--kfa-c-line); }
+.kfa-library-filters button { background:transparent; border:0; color:var(--kfa-c-muted); font-size:13px; font-weight:600; padding:10px 12px; border-bottom:2px solid transparent; }
+.kfa-library-filters button span { font-size:11px; margin-left:4px; color:inherit; }
+.kfa-library-filters .kfa-library-filter-active { color:var(--kfa-c-blue); border-bottom-color:var(--kfa-c-blue); }
+.kfa-account-empty { display:flex; flex-direction:column; align-items:center; text-align:center; padding:36px 20px; }
+.kfa-account-empty-icon { display:grid; place-items:center; color:var(--kfa-c-blue); background:#edf3ff; width:58px; height:58px; border-radius:50%; margin-bottom:14px; }
+.kfa-account-empty h2 { font:700 22px/1.25 "Playfair Display",Georgia,serif; margin:0 0 7px; }
+.kfa-account-empty p { color:var(--kfa-c-muted); font-size:13px; line-height:1.6; max-width:390px; margin:0 0 18px; }
+@media(max-width:900px) {
+  .kfa-account-layout { grid-template-columns:1fr; gap:16px; }
+  .kfa-account-sidebar { padding:12px; }
+  .kfa-account-identity { padding:3px 6px 12px; }
+  .kfa-account-nav { flex-direction:row; flex-wrap:wrap; align-items:center; gap:4px; }
+  .kfa-account-nav .kfa-account-logout { margin-left:auto; margin-top:0; }
+  .kfa-account-nav a,.kfa-account-nav button { padding:10px 9px; font-size:13px; }
+}
+@media(max-width:620px) {
+  .kfa-library-grid { grid-template-columns:1fr; gap:12px; }
+  .kfa-account-panel { padding:16px; }
+  .kfa-account-panel-heading h2 { font-size:20px; }
+  .kfa-account-metrics { gap:8px; }
+  .kfa-account-metric { padding:12px 8px; }
+  .kfa-account-metric span { font-size:11px; line-height:1.35; }
+  .kfa-account-metric strong { font-size:22px; }
+  .kfa-library-filters button { padding:10px 7px; font-size:12px!important; }
+  .kfa-account-nav a,.kfa-account-nav button { padding:10px 7px; gap:5px; font-size:12px; }
+  .kfa-account-nav a svg,.kfa-account-nav button svg { width:16px; height:16px; }
+}
+
+/* Account navigation stays balanced as more account screens become available. */
+@media(max-width:620px) {
+  .kfa-account-nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; }
+  .kfa-account-nav .kfa-account-logout { grid-column:1/-1; justify-content:center; margin:4px 0 0; border-top:1px solid var(--kfa-c-line); }
+}

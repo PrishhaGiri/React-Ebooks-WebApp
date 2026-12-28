@@ -17,14 +17,19 @@ import {
   Settings,
   LogOut,
   Heart,
+  HandHeart,
   Menu,
   X,
 } from "lucide-react";
 
 import { useAuth } from "../context-api/AuthContext";
+import { useCart } from "../context-api/CartContext";
+import { useNotifications } from "../context-api/NotificationsContext";
 
 function Navbar() {
   const { token, logout } = useAuth();
+  const { itemCount } = useCart();
+  const { unreadCount } = useNotifications();
 
   const navigate = useNavigate();
 
@@ -98,31 +103,45 @@ function Navbar() {
     {
       name: "Free E-books",
       path: "/free-books",
-      available: false,
+      available: true,
     },
     {
       name: "Compare Prices",
       path: "/compare",
-      available: false,
+      available: true,
     },
   ];
 
   const profileLinks = [
     {
+      name: "My Profile",
+      icon: UserRound,
+      path: "/profile",
+    },
+    {
       name: "My Library",
       icon: Library,
+      path: "/my-library",
     },
     {
       name: "Orders",
       icon: ShoppingBag,
+      path: "/orders",
     },
     {
       name: "Wishlist",
       icon: Heart,
+      path: "/wishlist",
+    },
+    {
+      name: "Sponsored Access",
+      icon: HandHeart,
+      path: "/sponsored-access",
     },
     {
       name: "Settings",
       icon: Settings,
+      path: "/settings",
     },
   ];
 
@@ -140,18 +159,18 @@ function Navbar() {
 
         <Link
           to="/"
-          className="flex items-center gap-2"
+          className="flex min-w-0 items-center gap-2 max-[360px]:gap-1"
         >
           <BookOpen
             size={38}
             strokeWidth={1.7}
-            className="shrink-0 text-gold"
+            className="shrink-0 text-gold max-[360px]:h-7 max-[360px]:w-7"
             aria-hidden="true"
           />
 
           <span
             className="font-display text-lg font-bold
-              tracking-tight text-heading sm:text-2xl"
+              tracking-tight text-heading max-[360px]:text-[15px] sm:text-2xl"
           >
             Knowledge for All
           </span>
@@ -198,38 +217,47 @@ function Navbar() {
 
         {/* RIGHT SECTION */}
 
-        {/* RIGHT SECTION */}
-
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex shrink-0 items-center gap-2 max-[360px]:gap-1 sm:gap-3">
           
           {/* NOTIFICATIONS */}
 
-<button
-  type="button"
-  disabled
-  aria-label="Notifications coming soon"
-  title="Notifications coming soon"
-  className="relative p-2 text-gray-700 disabled:!opacity-100"
->
-  <Bell
-    size={23}
-    strokeWidth={1.8}
-  />
-</button>
+          {token && (
+            <NavLink
+              to="/notifications"
+              aria-label={`Notifications, ${unreadCount} unread`}
+              title="Notifications"
+              onClick={() => { setMobileOpen(false); setProfileOpen(false); }}
+              className={({isActive}) => `relative p-2 max-[360px]:p-1 rounded-lg transition-colors ${isActive ? "text-primary bg-blue-50" : "text-gray-700 hover:text-primary"}`}
+            >
+              <Bell size={23} strokeWidth={1.8} aria-hidden="true" />
+              {unreadCount > 0 && (
+                <span aria-hidden="true" className="absolute right-0 top-0 min-w-[17px] h-[17px] px-1 flex items-center justify-center rounded-full bg-primary text-white text-[10px] font-bold leading-none">
+                  {unreadCount > 99 ? "99+" : unreadCount}
+                </span>
+              )}
+            </NavLink>
+          )}
           {/* SHOPPING CART */}
 
-          <button
-            type="button"
-            disabled
-            aria-label="Shopping cart coming soon"
-            title="Shopping cart coming soon"
-            className="relative p-2 text-gray-700"
+          <NavLink
+            to="/cart"
+            aria-label={`Shopping cart, ${itemCount} ${itemCount === 1 ? "item" : "items"}`}
+            title="Shopping cart"
+            onClick={() => { setMobileOpen(false); setProfileOpen(false); }}
+            className={({ isActive }) =>
+              `relative p-2 max-[360px]:p-1 rounded-lg transition-colors ${isActive ? "text-primary bg-blue-50" : "text-gray-700 hover:text-primary"}`
+            }
           >
-            <ShoppingCart
-              size={23}
-              strokeWidth={1.8}
-            />
-          </button>
+            <ShoppingCart size={23} strokeWidth={1.8} aria-hidden="true" />
+            {itemCount > 0 && (
+              <span aria-hidden="true"
+                className="absolute right-0 top-0 min-w-[17px] h-[17px] px-1
+                  flex items-center justify-center rounded-full bg-primary
+                  text-white text-[10px] font-bold leading-none">
+                {itemCount}
+              </span>
+            )}
+          </NavLink>
 
           {/* PROFILE SECTION */}
 
@@ -250,7 +278,7 @@ function Navbar() {
                 aria-label="Profile"
                 className="flex items-center gap-2
                   rounded-lg border border-gray-200
-                  px-3 py-2 text-sm font-medium
+                  px-3 py-2 max-[360px]:px-2 text-sm font-medium
                   text-gray-700 hover:bg-gray-50
                   hover:text-primary"
               >
@@ -262,7 +290,7 @@ function Navbar() {
 
                 <ChevronDown
                   size={16}
-                  className={`transition-transform ${
+                  className={`transition-transform max-[360px]:hidden ${
                     profileOpen ? "rotate-180" : ""
                   }`}
                 />
@@ -285,7 +313,17 @@ function Navbar() {
                     {profileLinks.map((item) => {
                       const Icon = item.icon;
 
-                      return (
+                      return item.path ? (
+                        <Link
+                          key={item.name}
+                          to={item.path}
+                          onClick={() => { setProfileOpen(false); setMobileOpen(false); }}
+                          className="flex w-full items-center gap-3 px-5 py-3 text-sm text-gray-700 hover:bg-blue-50 hover:text-primary"
+                        >
+                          <Icon size={18} strokeWidth={1.7} aria-hidden="true" />
+                          {item.name}
+                        </Link>
+                      ) : (
                         <button
                           type="button"
                           key={item.name}
@@ -410,3 +448,4 @@ function Navbar() {
 }
 
 export default Navbar;
+

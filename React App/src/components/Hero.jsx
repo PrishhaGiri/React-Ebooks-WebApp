@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import {
   Search,
@@ -11,6 +11,19 @@ import heroImage from "../assets/hero-books.webp";
 
 function Hero() {
   const [searchQuery, setSearchQuery] = useState("");
+  const navigate = useNavigate();
+
+  function handleSearch(event) {
+    event.preventDefault();
+
+    const query = searchQuery.trim();
+
+    navigate(
+      query
+        ? `/course?q=${encodeURIComponent(query)}`
+        : "/course"
+    );
+  }
 
   return (
     <section className="overflow-hidden bg-white">
@@ -72,10 +85,11 @@ function Hero() {
               accessible to everyone.
             </p>
 
-            {/* SEARCH BAR */}
+            {/* FUNCTIONAL SEARCH BAR */}
 
-            <div
+            <form
               role="search"
+              onSubmit={handleSearch}
               className="mt-5 flex w-full
               items-center gap-2
               rounded-xl border border-gray-200
@@ -109,17 +123,16 @@ function Hero() {
               />
 
               <button
-                type="button"
-                disabled
-                title="Book search coming soon"
+                type="submit"
                 className="rounded-lg bg-primary
                 px-5 py-2.5 text-sm font-semibold
-                text-white sm:px-7"
+                text-white sm:px-7
+                transition-colors hover:bg-primaryDark"
               >
                 Search
               </button>
 
-            </div>
+            </form>
 
             {/* ACTION BUTTONS */}
 
@@ -148,31 +161,33 @@ function Hero() {
                 <ArrowRight
                   size={18}
                   strokeWidth={2}
+                  aria-hidden="true"
                 />
 
               </Link>
 
-              {/* SPONSORED ACCESS */}
+              {/* FUNCTIONAL SPONSORED ACCESS */}
 
-              <button
-                type="button"
-                disabled
-                title="Sponsored access coming soon"
+              <Link
+                to="/sponsored-access"
                 className="inline-flex items-center
                 justify-center gap-2 rounded-xl
                 border border-gold bg-white
                 px-5 py-3 text-sm font-semibold
-                text-[#A16B0A]"
+                text-[#A16B0A]
+                transition-all duration-200
+                hover:bg-amber-50"
               >
 
                 <HandHeart
                   size={21}
                   strokeWidth={1.8}
+                  aria-hidden="true"
                 />
 
                 Get Sponsored Access
 
-              </button>
+              </Link>
 
             </div>
 

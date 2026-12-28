@@ -1,0 +1,78 @@
+[
+  {
+    "title": "Cover",
+    "page": 1
+  },
+  {
+    "title": "Acknowledgments",
+    "page": 9
+  },
+  {
+    "title": "Why This Book?",
+    "page": 11
+  },
+  {
+    "title": "Introduction",
+    "page": 13
+  },
+  {
+    "title": "Array-Based Lists",
+    "page": 41
+  },
+  {
+    "title": "Linked Lists",
+    "page": 75
+  },
+  {
+    "title": "Skiplists",
+    "page": 99
+  },
+  {
+    "title": "Hash Tables",
+    "page": 119
+  },
+  {
+    "title": "Binary Trees",
+    "page": 145
+  },
+  {
+    "title": "Random Binary Search Trees",
+    "page": 165
+  },
+  {
+    "title": "Scapegoat Trees",
+    "page": 185
+  },
+  {
+    "title": "Red-Black Trees",
+    "page": 197
+  },
+  {
+    "title": "Heaps",
+    "page": 223
+  },
+  {
+    "title": "Sorting Algorithms",
+    "page": 237
+  },
+  {
+    "title": "Graphs",
+    "page": 259
+  },
+  {
+    "title": "Data Structures for Integers",
+    "page": 277
+  },
+  {
+    "title": "External Memory Searching",
+    "page": 295
+  },
+  {
+    "title": "Bibliography",
+    "page": 319
+  },
+  {
+    "title": "Index",
+    "page": 321
+  }
+]

@@ -3,13 +3,12 @@ import { Link } from "react-router-dom";
 
 import {
   Star,
-  Heart,
   BookOpen,
   ArrowRight,
 } from "lucide-react";
+import WishlistButton from "./WishlistButton";
 
 function FeaturedBookCard({ book }) {
-  const [isWishlisted, setIsWishlisted] = useState(false);
   const [imageError, setImageError] = useState(false);
 
   const coverImage =
@@ -37,37 +36,12 @@ function FeaturedBookCard({ book }) {
           flex-col items-center gap-1"
         >
 
-          {/* WISHLIST BUTTON */}
-
-          <button
-            type="button"
-            onClick={() =>
-              setIsWishlisted((previous) => !previous)
-            }
-            aria-label={
-              isWishlisted
-                ? `Remove ${book.title} from wishlist`
-                : `Add ${book.title} to wishlist`
-            }
-            aria-pressed={isWishlisted}
-            className="flex h-6 w-6
-            self-end items-center
-            justify-center rounded-full
-            transition-colors
-            hover:bg-red-50"
-          >
-
-            <Heart
-              size={16}
-              strokeWidth={1.8}
-              className={
-                isWishlisted
-                  ? "fill-red-500 text-red-500"
-                  : "text-gray-400 hover:text-red-500"
-              }
-            />
-
-          </button>
+          <WishlistButton
+            book={book}
+            iconOnly
+            size={16}
+            className="flex h-6 w-6 self-end items-center justify-center rounded-full"
+          />
 
           {/* BOOK IMAGE */}
 
